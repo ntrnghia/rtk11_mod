@@ -1,0 +1,13 @@
+# Build artifacts
+*.obj
+*.exp
+*.lib
+_build.bat
+
+# Logs
+*.log
+
+# IDE
+.vs/
+*.suo
+*.user
