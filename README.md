@@ -1,19 +1,105 @@
-# RTK11 PUK Mods
+# RTK11 PUK GameTweaks
 
-Mods for **Romance of the Three Kingdoms XI PUK** (Steam, `San11WPK`).
+Mod plugins for **Romance of the Three Kingdoms XI PUK** (Steam, `San11WPK`). The root `d3d9.dll` is a proxy and plugin host; each active mod has its own independently enableable DLL under `rtk11_mod`.
 
-Each mod is a drop-in DLL — no game files are modified. Remove the DLL to uninstall.
+## Supported executable
+
+The host fails safely without installing patches unless `san11pk.exe` has this verified PE identity:
+
+- Image base: `0x00400000`
+- PE timestamp: `0x45A35E5D`
+- Image size: `0x09883000`
+- Verified executable SHA-256: `5c016bc6fe305d8f8906d379b2ed6bdd6f3aec8498de92a3fba14a26f8e6fdb0`
+
+All DLLs are 32-bit x86 binaries.
+
+## Layout
+
+```text
+San11WPK/
+├── d3d9.dll
+└── rtk11_mod/
+    ├── KeepBuildings/
+    │   ├── KeepBuildings.dll
+    │   └── README.md
+    ├── InstantDomesticConstruction/
+    │   ├── InstantDomesticConstruction.dll
+    │   └── README.md
+    ├── LuBuArsenal/
+    │   ├── LuBuArsenal.dll
+    │   └── README.md
+    ├── AutoSaveSlot/
+    │   └── README.md
+    ├── README.md
+    └── d3d9.dll
+```
+
+The nested `rtk11_mod\d3d9.dll` is the built distribution copy. The byte-identical root copy is the active proxy loaded by the game.
 
 ## Mods
 
-### [Lu Bu Arsenal](LuBuArsenal/)
+1. [Keep Buildings](KeepBuildings/) — preserves completed domestic facilities when a city is captured.
+2. [Instant Domestic Construction](InstantDomesticConstruction/) — displays `0D` and completes domestic facilities immediately.
+3. [Lu Bu Arsenal](LuBuArsenal/) — gives Lu Bu virtual ownership of all 100 vanilla skills for gameplay ownership queries.
+4. [Auto-Save Slot](AutoSaveSlot/) — reverse-engineering documentation only; no active DLL.
 
-Gives Lu Bu all 100 skills by hooking the game's centralized `HasSkill` function via a `d3d9.dll` proxy.
+## Installation
 
-## How the DLL proxy works
+Keep the complete `rtk11_mod` directory in the game folder and copy:
 
-The game executable (`san11pk.exe`, PE32 x86) imports `d3d9.dll` with a single function: `Direct3DCreate9`. Our proxy DLL forwards that call to the real system `d3d9.dll` while running mod code in a background thread. This is the same technique used in [HoMM 3 `version.dll` mods](https://github.com/ntrnghia/homm3_mod).
+```text
+rtk11_mod\d3d9.dll
+```
+
+to:
+
+```text
+d3d9.dll
+```
+
+next to `san11pk.exe`.
+
+The host loads only these exact paths, in this order:
+
+```text
+rtk11_mod\KeepBuildings\KeepBuildings.dll
+rtk11_mod\InstantDomesticConstruction\InstantDomesticConstruction.dll
+rtk11_mod\LuBuArsenal\LuBuArsenal.dll
+```
+
+It does not scan for or execute arbitrary DLLs.
+
+## Enabling or disabling a mod
+
+A plugin is enabled when its expected DLL is present. Remove or rename that DLL to disable only that mod. The remaining plugins continue to load independently.
+
+Do not remove a plugin DLL while the game is running. Hook addresses can point into its loaded module until the process exits.
+
+## Logging and safety
+
+Runtime status is written to:
+
+```text
+rtk11_mod\GameTweaks.log
+```
+
+The host validates the executable before loading plugins. Its shared patch service validates every plugin's expected bytes, rejects overlapping patch ranges, performs checked memory writes, flushes the instruction cache, and attempts rollback if a write fails. A missing or rejected plugin does not prevent valid plugins from loading.
 
 ## Build
 
-All mods require Visual Studio 2022 Build Tools with the x86 C++ toolchain (`vcvars32.bat`).
+Requires Visual Studio 2022 Build Tools with the x86 C++ toolchain. From `rtk11_mod`, run `_build.bat` in `cmd.exe`:
+
+```bat
+_build.bat
+```
+
+This builds:
+
+```text
+d3d9.dll
+KeepBuildings\KeepBuildings.dll
+InstantDomesticConstruction\InstantDomesticConstruction.dll
+LuBuArsenal\LuBuArsenal.dll
+```
+
+After building, copy `rtk11_mod\d3d9.dll` to the game root. Git Bash users should invoke the batch file through `cmd.exe` because its `link` command conflicts with MSVC's linker.

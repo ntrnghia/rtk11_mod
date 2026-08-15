@@ -2,7 +2,7 @@
 *.obj
 *.exp
 *.lib
-_build.bat
+*.nativecodeanalysis.xml
 
 # Logs
 *.log
