@@ -21,7 +21,7 @@ Each selection uses the original tactic ID and therefore retains its vanilla Wil
 
 The acting unit retains the normal properties of its equipped weapon for technologies, skills, and weapon-type damage relationships. The mod applies to player and AI units. Bow, siege, and naval tactic availability remains unchanged, and save data is not edited.
 
-Vanilla reserves only five physical battle-menu slots for tactics. When more than five are unlocked, the mod dynamically repacks the available tactic and strategy entries into the window's 14 shared slots and routes each displayed entry back to its original vanilla command.
+Vanilla reserves only five physical battle-menu slots for tactics. When more than five are unlocked, the mod supplies additional dynamic menu entries and routes each one back to its original vanilla command. All vanilla strategy entries remain present in their original order and retain their enabled or disabled state and explanatory text.
 
 ## Compatibility
 

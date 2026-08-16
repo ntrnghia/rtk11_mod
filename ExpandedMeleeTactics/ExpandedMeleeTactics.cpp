@@ -8,6 +8,7 @@ struct ExpandedMenuState {
     int tacticCount;
     int tacticIds[9];
     int tacticStates[9];
+    char tacticText[9][128];
     int strategyCount;
     int strategyIds[9];
     int strategyStates[9];
@@ -108,7 +109,6 @@ static void __cdecl CaptureStrategies(BYTE* menu) {
     if (visibleCount > 9) visibleCount = 9;
     for (int strategyId = 0; strategyId < visibleCount; ++strategyId) {
         int state = ItemState(menu, 15 + strategyId);
-        if (!state) continue;
         g_menu.strategyIds[g_menu.strategyCount] = strategyId;
         g_menu.strategyStates[g_menu.strategyCount] = state;
         const char* text = *reinterpret_cast<const char**>(
@@ -140,6 +140,9 @@ static void __fastcall FinalizeExpandedMenu(BYTE* menu, void*) {
         for (int i = 0; i < tacticCount; ++i) {
             g_menu.tacticIds[i] = *reinterpret_cast<int*>(menu + 0x10E0 + i * sizeof(int));
             g_menu.tacticStates[i] = ItemState(menu, 10 + i);
+            const char* text = *reinterpret_cast<const char**>(ItemWidget(menu, 10 + i));
+            strncpy_s(g_menu.tacticText[i], sizeof(g_menu.tacticText[i]),
+                text ? text : "", _TRUNCATE);
         }
 
         *reinterpret_cast<int*>(menu + 0x10F0) = g_menu.originalStrategyCount;
@@ -147,20 +150,6 @@ static void __fastcall FinalizeExpandedMenu(BYTE* menu, void*) {
             sizeof(g_menu.originalStrategyIds));
         memcpy(menu + 0x111C, g_menu.originalStrategyStates,
             sizeof(g_menu.originalStrategyStates));
-
-        for (int slot = 10; slot < 24; ++slot) ItemState(menu, slot) = 0;
-        for (int i = 0; i < tacticCount; ++i)
-            ItemState(menu, 10 + i) = g_menu.tacticStates[i];
-
-        int strategyCapacity = 14 - tacticCount;
-        if (g_menu.strategyCount > strategyCapacity)
-            g_menu.strategyCount = strategyCapacity;
-        for (int i = 0; i < g_menu.strategyCount; ++i) {
-            int slot = 10 + tacticCount + i;
-            ItemState(menu, slot) = g_menu.strategyStates[i];
-            reinterpret_cast<void (__thiscall*)(void*, const char*)>(0x004719F0)(
-                ItemWidget(menu, slot), g_menu.strategyText[i]);
-        }
     }
     reinterpret_cast<void (__thiscall*)(void*)>(0x006173D0)(menu);
 }
@@ -181,6 +170,30 @@ static int __fastcall GetDynamicItemRange(
     }
     return reinterpret_cast<int (__thiscall*)(void*, int, int*, int*)>(0x005779C0)(
         menu, group, first, last);
+}
+
+static int __fastcall GetDynamicItemState(BYTE* menu, void*, int slot) {
+    if (g_menu.active && menu == g_menu.menu) {
+        int index = slot - 10;
+        if (index >= 0 && index < g_menu.tacticCount)
+            return g_menu.tacticStates[index];
+        index -= g_menu.tacticCount;
+        if (index >= 0 && index < g_menu.strategyCount)
+            return g_menu.strategyStates[index];
+    }
+    return reinterpret_cast<int (__thiscall*)(void*, int)>(0x00577A30)(menu, slot);
+}
+
+static const char* __fastcall GetDynamicItemText(BYTE* menu, void*, int slot) {
+    if (g_menu.active && menu == g_menu.menu) {
+        int index = slot - 10;
+        if (index >= 0 && index < g_menu.tacticCount)
+            return g_menu.tacticText[index];
+        index -= g_menu.tacticCount;
+        if (index >= 0 && index < g_menu.strategyCount)
+            return g_menu.strategyText[index];
+    }
+    return reinterpret_cast<const char* (__thiscall*)(void*, int)>(0x00578620)(menu, slot);
 }
 
 static const char* __fastcall GetDynamicItemDescription(BYTE* menu, void*, int slot) {
@@ -277,10 +290,18 @@ extern "C" BOOL __cdecl GameTweaks_Initialize(const GameTweaksHost* host) {
           { 0x30, 0x85, 0x57, 0x00 },
           {},
           4, "describe_dynamic_battle_entries" },
+        { 0x0084A13C,
+          { 0x30, 0x7A, 0x57, 0x00 },
+          {},
+          4, "state_for_dynamic_battle_entries" },
         { 0x0084A140,
           { 0x70, 0x7A, 0x57, 0x00 },
           {},
           4, "icon_for_dynamic_battle_entries" },
+        { 0x0084A144,
+          { 0x20, 0x86, 0x57, 0x00 },
+          {},
+          4, "text_for_dynamic_battle_entries" },
     };
     SetRelativeCall(&patches[0], &IsExpandedMeleeTacticAvailable);
     SetRelativeCall(&patches[1], &GetTacticFamilyAptitude);
@@ -291,7 +312,9 @@ extern "C" BOOL __cdecl GameTweaks_Initialize(const GameTweaksHost* host) {
     SetRelativeCall(&patches[6], &SelectDynamicMenuItem);
     SetAddress(&patches[7], &GetDynamicItemRange);
     SetAddress(&patches[8], &GetDynamicItemDescription);
-    SetAddress(&patches[9], &GetDynamicItemIcon);
+    SetAddress(&patches[9], &GetDynamicItemState);
+    SetAddress(&patches[10], &GetDynamicItemIcon);
+    SetAddress(&patches[11], &GetDynamicItemText);
     return host->ApplyPatches("Expanded Melee Tactics", patches,
         sizeof(patches) / sizeof(patches[0]));
 }
