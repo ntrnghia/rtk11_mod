@@ -1,6 +1,6 @@
 # Instant Domestic Construction
 
-Makes domestic facilities display `0D` and complete immediately when the Develop command executes, for both the player and AI.
+Makes domestic construction, facility upgrades, and outfitting display `0D` and complete immediately for both the player and AI.
 
 ## Install
 
@@ -14,12 +14,17 @@ The root GameTweaks `d3d9.dll` host loads it automatically. Remove or rename onl
 
 ## How it works
 
-The plugin applies three targeted changes:
+The plugin applies eight targeted changes:
 
-1. `0x005BB2E0`: makes the domestic-duration estimator return zero.
+1. `0x005BB2E0`: makes the domestic-construction duration estimator return zero.
 2. `0x005BB797`: supplies enough construction progress to reach maximum HP while retaining the game's normal durability cap.
-3. `0x005B93D8`: finalizes the Develop command normally, resolves the facility from its selected map cell, and invokes the game's scheduled facility-order dispatcher immediately.
+3. `0x005B93D8`: finalizes Develop normally and immediately dispatches its completed facility order.
+4. `0x0057D463`: displays zero turns in Upgrade's command UI.
+5. `0x0060F10A`: displays zero days in Upgrade's description.
+6. `0x005B9A48`: fills the new facility to its normal durability cap, invokes Upgrade's vanilla completion handler, finalizes the command normally, and releases its officer.
+7. `0x005C6CA0`: makes the shared Outfit duration estimator return zero in both the command UI and execution path.
+8. `0x005B9438`: finalizes Outfit normally, invokes the vanilla completion handler immediately for siege engines and ships, and releases all assigned officers.
 
-This preserves normal completion bookkeeping, including construction state, officer release, city effects, and notifications.
+The completion hooks retain vanilla city effects, equipment delivery, experience, merit, technique points, notifications, and command costs while clearing officer tasks, action state, and stay timers.
 
 Military facilities built by map units use a separate system and are not affected.

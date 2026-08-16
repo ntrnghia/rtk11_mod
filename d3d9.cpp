@@ -166,6 +166,17 @@ void* WINAPI Direct3DCreate9(UINT SDKVersion) {
                     { "InstantDomesticConstruction\\InstantDomesticConstruction.dll",
                       "Instant Domestic Construction" },
                     { "LuBuArsenal\\LuBuArsenal.dll", "Lu Bu Arsenal" },
+                    { "RecruitWithoutPenalties\\RecruitWithoutPenalties.dll",
+                      "Recruit Without Penalties" },
+                    { "CombinedCaptureResources\\CombinedCaptureResources.dll",
+                      "Combined Capture Resources" },
+                    { "ClaimEliminatedForceBases\\ClaimEliminatedForceBases.dll",
+                      "Claim Eliminated Force Bases" },
+                    { "FullUnitLoot\\FullUnitLoot.dll", "Full Unit Loot" },
+                    { "EnhancedContinuousAttack\\EnhancedContinuousAttack.dll",
+                      "Enhanced Continuous Attack" },
+                    { "ExpandedMeleeTactics\\ExpandedMeleeTactics.dll",
+                      "Expanded Melee Tactics" },
                 };
                 for (SIZE_T i = 0; i < sizeof(plugins) / sizeof(plugins[0]); ++i) {
                     char pluginPath[MAX_PATH];

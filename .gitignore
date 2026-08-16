@@ -3,6 +3,10 @@
 *.exp
 *.lib
 *.nativecodeanalysis.xml
+*.asm
+*.pdb
+*.ilk
+*_temp.bat
 
 # Logs
 *.log

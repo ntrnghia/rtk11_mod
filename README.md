@@ -28,6 +28,24 @@ San11WPK/
     ├── LuBuArsenal/
     │   ├── LuBuArsenal.dll
     │   └── README.md
+    ├── RecruitWithoutPenalties/
+    │   ├── RecruitWithoutPenalties.dll
+    │   └── README.md
+    ├── CombinedCaptureResources/
+    │   ├── CombinedCaptureResources.dll
+    │   └── README.md
+    ├── ClaimEliminatedForceBases/
+    │   ├── ClaimEliminatedForceBases.dll
+    │   └── README.md
+    ├── FullUnitLoot/
+    │   ├── FullUnitLoot.dll
+    │   └── README.md
+    ├── EnhancedContinuousAttack/
+    │   ├── EnhancedContinuousAttack.dll
+    │   └── README.md
+    ├── ExpandedMeleeTactics/
+    │   ├── ExpandedMeleeTactics.dll
+    │   └── README.md
     ├── AutoSaveSlot/
     │   └── README.md
     ├── README.md
@@ -39,9 +57,15 @@ The nested `rtk11_mod\d3d9.dll` is the built distribution copy. The byte-identic
 ## Mods
 
 1. [Keep Buildings](KeepBuildings/) — preserves completed domestic facilities when a city is captured.
-2. [Instant Domestic Construction](InstantDomesticConstruction/) — displays `0D` and completes domestic facilities immediately.
+2. [Instant Domestic Construction](InstantDomesticConstruction/) — displays `0D` and instantly completes domestic construction, upgrades, and outfitting.
 3. [Lu Bu Arsenal](LuBuArsenal/) — gives Lu Bu virtual ownership of all 100 vanilla skills for gameplay ownership queries.
-4. [Auto-Save Slot](AutoSaveSlot/) — reverse-engineering documentation only; no active DLL.
+4. [Recruit Without Penalties](RecruitWithoutPenalties/) — prevents Recruit from reducing city Order or Will.
+5. [Combined Capture Resources](CombinedCaptureResources/) — combines captured-base gold, food, equipment, and vessels with the capturing army's inventory.
+6. [Claim Eliminated Force Bases](ClaimEliminatedForceBases/) — transfers a defeated force's remaining resource-preserved ports and gates to the conqueror of its last city.
+7. [Full Unit Loot](FullUnitLoot/) — transfers all gold and food from a defeated unit to its killing unit, including remote kills.
+8. [Enhanced Continuous Attack](EnhancedContinuousAttack/) — makes Continuous Attack repeat normal attacks and tactics at 100% probability.
+9. [Expanded Melee Tactics](ExpandedMeleeTactics/) — shares spear, pike, and cavalry tactics dynamically according to each corresponding weapon aptitude.
+10. [Auto-Save Slot](AutoSaveSlot/) — reverse-engineering documentation only; no active DLL.
 
 ## Installation
 
@@ -65,6 +89,12 @@ The host loads only these exact paths, in this order:
 rtk11_mod\KeepBuildings\KeepBuildings.dll
 rtk11_mod\InstantDomesticConstruction\InstantDomesticConstruction.dll
 rtk11_mod\LuBuArsenal\LuBuArsenal.dll
+rtk11_mod\RecruitWithoutPenalties\RecruitWithoutPenalties.dll
+rtk11_mod\CombinedCaptureResources\CombinedCaptureResources.dll
+rtk11_mod\ClaimEliminatedForceBases\ClaimEliminatedForceBases.dll
+rtk11_mod\FullUnitLoot\FullUnitLoot.dll
+rtk11_mod\EnhancedContinuousAttack\EnhancedContinuousAttack.dll
+rtk11_mod\ExpandedMeleeTactics\ExpandedMeleeTactics.dll
 ```
 
 It does not scan for or execute arbitrary DLLs.
@@ -100,6 +130,12 @@ d3d9.dll
 KeepBuildings\KeepBuildings.dll
 InstantDomesticConstruction\InstantDomesticConstruction.dll
 LuBuArsenal\LuBuArsenal.dll
+RecruitWithoutPenalties\RecruitWithoutPenalties.dll
+CombinedCaptureResources\CombinedCaptureResources.dll
+ClaimEliminatedForceBases\ClaimEliminatedForceBases.dll
+FullUnitLoot\FullUnitLoot.dll
+EnhancedContinuousAttack\EnhancedContinuousAttack.dll
+ExpandedMeleeTactics\ExpandedMeleeTactics.dll
 ```
 
 After building, copy `rtk11_mod\d3d9.dll` to the game root. Git Bash users should invoke the batch file through `cmd.exe` because its `link` command conflicts with MSVC's linker.
