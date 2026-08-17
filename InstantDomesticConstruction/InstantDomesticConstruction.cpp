@@ -1,4 +1,4 @@
-// Complete domestic construction, upgrades, and outfitting immediately.
+// Complete domestic construction, upgrades, outfitting, and Research immediately.
 
 #include <string.h>
 #include "../PluginApi.h"
@@ -16,14 +16,20 @@ static void __fastcall FinishDomesticConstruction(void* manager, void*, void* or
     }
 }
 
-static void ReleaseOfficer(void* officer) {
+static void ResetOfficerAvailability(void* officer) {
     if (!officer)
         return;
-    ((void (__thiscall*)(void*, void*))0x004A5780)((void*)0x0799895C, officer);
     ((void (__thiscall*)(void*, void*, int))0x004A5600)(
         (void*)0x0799895C, officer, 0);
     ((void (__thiscall*)(void*, void*, int))0x004A5660)(
         (void*)0x0799895C, officer, 0);
+}
+
+static void ReleaseOfficer(void* officer) {
+    if (!officer)
+        return;
+    ((void (__thiscall*)(void*, void*))0x004A5780)((void*)0x0799895C, officer);
+    ResetOfficerAvailability(officer);
 }
 
 static void __fastcall FinishDomesticUpgrade(void* manager, void*, void* order) {
@@ -58,6 +64,26 @@ static void __fastcall FinishOutfit(void* manager, void*, void* order) {
             officers[0], city, equipment);
     for (int i = 0; i < 3; ++i)
         ReleaseOfficer(officers[i]);
+}
+
+static void __fastcall FinishResearch(void* manager, void*, void* order) {
+    void* officers[] = {
+        *(void**)((BYTE*)order + 4),
+        *(void**)((BYTE*)order + 8),
+        *(void**)((BYTE*)order + 12),
+    };
+    int facilityId = ((int (__thiscall*)(void*, void*))0x00491770)(
+        (void*)0x07201958, *(void**)order);
+    void* base = ((void* (__thiscall*)(void*, int))0x00490A10)(
+        (void*)0x07201958, facilityId);
+    int technique = *(int*)((BYTE*)order + 16);
+    ((void (__thiscall*)(void*, void*))0x004A06C0)(manager, order);
+    if (officers[0] && base &&
+        ((int (__cdecl*)(void*, void*, int))0x005D7A90)(
+            officers[0], base, technique)) {
+        for (int i = 0; i < 3; ++i)
+            ResetOfficerAvailability(officers[i]);
+    }
 }
 
 static void SetRelativeCall(GameTweaksPatch* patch, const void* target) {
@@ -104,10 +130,19 @@ extern "C" BOOL __cdecl GameTweaks_Initialize(const GameTweaksHost* host) {
           { 0xE8, 0x83, 0x72, 0xEE, 0xFF },
           { 0xE8 },
           5, "finish_outfit" },
+        { 0x005D7DD0,
+          { 0x51, 0x57, 0x8B, 0x7C },
+          { 0x33, 0xC0, 0xC3, 0x90 },
+          4, "zero_research_time" },
+        { 0x005B94C8,
+          { 0xE8, 0xF3, 0x71, 0xEE, 0xFF },
+          { 0xE8 },
+          5, "finish_research" },
     };
     SetRelativeCall(&patches[2], &FinishDomesticConstruction);
     SetRelativeCall(&patches[5], &FinishDomesticUpgrade);
     SetRelativeCall(&patches[7], &FinishOutfit);
+    SetRelativeCall(&patches[9], &FinishResearch);
     return host->ApplyPatches("Instant Domestic Construction", patches,
         sizeof(patches) / sizeof(patches[0]));
 }

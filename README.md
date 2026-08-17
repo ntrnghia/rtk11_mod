@@ -57,7 +57,7 @@ The nested `rtk11_mod\d3d9.dll` is the built distribution copy. The byte-identic
 ## Mods
 
 1. [Keep Buildings](KeepBuildings/) — preserves completed domestic facilities when a city is captured.
-2. [Instant Domestic Construction](InstantDomesticConstruction/) — displays `0D` and instantly completes domestic construction, upgrades, and outfitting.
+2. [Instant Domestic Construction](InstantDomesticConstruction/) — displays `0D` and instantly completes domestic construction, upgrades, outfitting, and Technique Research.
 3. [Lu Bu Arsenal](LuBuArsenal/) — gives Lu Bu virtual ownership of all 100 vanilla skills for gameplay ownership queries.
 4. [Recruit Without Penalties](RecruitWithoutPenalties/) — prevents Recruit from reducing city Order or Will.
 5. [Combined Capture Resources](CombinedCaptureResources/) — combines captured-base gold, food, equipment, and vessels with the capturing army's inventory.
