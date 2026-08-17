@@ -1,6 +1,10 @@
 # RTK11 PUK GameTweaks
 
-Mod plugins for **Romance of the Three Kingdoms XI PUK** (Steam, `San11WPK`). The root `d3d9.dll` is a proxy and plugin host; each active mod has its own independently enableable DLL under `rtk11_mod`.
+Quality-of-life mod plugins for **Romance of the Three Kingdoms XI PUK** (Steam, `San11WPK`). The root `d3d9.dll` is a proxy and plugin host; each active mod has its own independently enableable DLL under `rtk11_mod`.
+
+## Project goal
+
+These mods aim to remove or revise game mechanics that become annoying or repetitive during long campaigns. They reduce unnecessary busywork while preserving the core strategy, helping create a smoother and more enjoyable gameplay experience. Every tweak remains independently enableable, so players can use only the changes they want.
 
 ## Supported executable
 
