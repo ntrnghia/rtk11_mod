@@ -18,7 +18,7 @@ static Direct3DCreate9_t g_direct3DCreate9 = NULL;
 static char g_logPath[MAX_PATH];
 static DWORD g_imageStart = 0;
 static DWORD g_imageEnd = 0;
-static PatchRange g_patchRanges[128];
+static PatchRange g_patchRanges[256];
 static SIZE_T g_patchRangeCount = 0;
 
 static void __cdecl Log(const char* format, ...) {
@@ -168,6 +168,9 @@ void* WINAPI Direct3DCreate9(UINT SDKVersion) {
                     { "LuBuArsenal\\LuBuArsenal.dll", "Lu Bu Arsenal" },
                     { "RecruitWithoutPenalties\\RecruitWithoutPenalties.dll",
                       "Recruit Without Penalties" },
+                    { "OneAPRewards\\OneAPRewards.dll", "One AP Rewards" },
+                    { "ExpandedResourceLimits\\ExpandedResourceLimits.dll",
+                      "Expanded Resource Limits" },
                     { "CombinedCaptureResources\\CombinedCaptureResources.dll",
                       "Combined Capture Resources" },
                     { "ClaimEliminatedForceBases\\ClaimEliminatedForceBases.dll",

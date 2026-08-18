@@ -35,6 +35,12 @@ San11WPK/
     ├── RecruitWithoutPenalties/
     │   ├── RecruitWithoutPenalties.dll
     │   └── README.md
+    ├── OneAPRewards/
+    │   ├── OneAPRewards.dll
+    │   └── README.md
+    ├── ExpandedResourceLimits/
+    │   ├── ExpandedResourceLimits.dll
+    │   └── README.md
     ├── CombinedCaptureResources/
     │   ├── CombinedCaptureResources.dll
     │   └── README.md
@@ -61,15 +67,17 @@ The nested `rtk11_mod\d3d9.dll` is the built distribution copy. The byte-identic
 ## Mods
 
 1. [Keep Buildings](KeepBuildings/) — preserves completed domestic facilities when a city is captured.
-2. [Instant Domestic Construction](InstantDomesticConstruction/) — displays `0D` and instantly completes domestic construction, upgrades, outfitting, and Technique Research.
+2. [Instant Domestic Construction](InstantDomesticConstruction/) — displays `0D` and instantly completes domestic construction, upgrades, outfitting, Technique Research, Ability R&D, and Ability use.
 3. [Lu Bu Arsenal](LuBuArsenal/) — gives Lu Bu virtual ownership of all 100 vanilla skills for gameplay ownership queries.
 4. [Recruit Without Penalties](RecruitWithoutPenalties/) — prevents Recruit from reducing city Order or Will.
-5. [Combined Capture Resources](CombinedCaptureResources/) — combines captured-base gold, food, equipment, and vessels with the capturing army's inventory.
-6. [Claim Eliminated Force Bases](ClaimEliminatedForceBases/) — transfers a defeated force's remaining resource-preserved ports and gates to the conqueror of its last city.
-7. [Full Unit Loot](FullUnitLoot/) — transfers all gold and food from a defeated unit to its killing unit, including remote kills.
-8. [Enhanced Continuous Attack](EnhancedContinuousAttack/) — makes Continuous Attack repeat normal attacks and tactics at 100% probability.
-9. [Expanded Melee Tactics](ExpandedMeleeTactics/) — shares spear, pike, and cavalry tactics dynamically according to each corresponding weapon aptitude.
-10. [Auto-Save Slot](AutoSaveSlot/) — reverse-engineering documentation only; no active DLL.
+5. [One AP Rewards](OneAPRewards/) — reduces Reward's action-point cost from 5 to 1 per selected officer.
+6. [Expanded Resource Limits](ExpandedResourceLimits/) — raises city and unit gold and food capacities to high, UI-safe finite values.
+7. [Combined Capture Resources](CombinedCaptureResources/) — combines captured-base gold, food, equipment, and vessels with the capturing army's inventory.
+8. [Claim Eliminated Force Bases](ClaimEliminatedForceBases/) — transfers a defeated force's remaining resource-preserved ports and gates to the conqueror of its last city.
+9. [Full Unit Loot](FullUnitLoot/) — transfers all gold and food from a defeated unit to its killing unit, including remote kills.
+10. [Enhanced Continuous Attack](EnhancedContinuousAttack/) — makes Continuous Attack repeat normal attacks and tactics at 100% probability.
+11. [Expanded Melee Tactics](ExpandedMeleeTactics/) — shares spear, pike, and cavalry tactics dynamically according to each corresponding weapon aptitude.
+12. [Auto-Save Slot](AutoSaveSlot/) — reverse-engineering documentation only; no active DLL.
 
 ## Installation
 
@@ -94,6 +102,8 @@ rtk11_mod\KeepBuildings\KeepBuildings.dll
 rtk11_mod\InstantDomesticConstruction\InstantDomesticConstruction.dll
 rtk11_mod\LuBuArsenal\LuBuArsenal.dll
 rtk11_mod\RecruitWithoutPenalties\RecruitWithoutPenalties.dll
+rtk11_mod\OneAPRewards\OneAPRewards.dll
+rtk11_mod\ExpandedResourceLimits\ExpandedResourceLimits.dll
 rtk11_mod\CombinedCaptureResources\CombinedCaptureResources.dll
 rtk11_mod\ClaimEliminatedForceBases\ClaimEliminatedForceBases.dll
 rtk11_mod\FullUnitLoot\FullUnitLoot.dll
@@ -135,6 +145,8 @@ KeepBuildings\KeepBuildings.dll
 InstantDomesticConstruction\InstantDomesticConstruction.dll
 LuBuArsenal\LuBuArsenal.dll
 RecruitWithoutPenalties\RecruitWithoutPenalties.dll
+OneAPRewards\OneAPRewards.dll
+ExpandedResourceLimits\ExpandedResourceLimits.dll
 CombinedCaptureResources\CombinedCaptureResources.dll
 ClaimEliminatedForceBases\ClaimEliminatedForceBases.dll
 FullUnitLoot\FullUnitLoot.dll

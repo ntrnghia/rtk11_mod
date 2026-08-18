@@ -13,6 +13,10 @@ cl /nologo /O2 /EHsc /W4 /WX /LD LuBuArsenal\LuBuArsenal.cpp /FoLuBuArsenal\LuBu
 if errorlevel 1 exit /b %errorlevel%
 cl /nologo /O2 /EHsc /W4 /WX /LD RecruitWithoutPenalties\RecruitWithoutPenalties.cpp /FoRecruitWithoutPenalties\RecruitWithoutPenalties.obj /Fe:RecruitWithoutPenalties\RecruitWithoutPenalties.dll /link /DEF:Plugin.def
 if errorlevel 1 exit /b %errorlevel%
+cl /nologo /O2 /EHsc /W4 /WX /LD OneAPRewards\OneAPRewards.cpp /FoOneAPRewards\OneAPRewards.obj /Fe:OneAPRewards\OneAPRewards.dll /link /DEF:Plugin.def
+if errorlevel 1 exit /b %errorlevel%
+cl /nologo /O2 /EHsc /W4 /WX /LD ExpandedResourceLimits\ExpandedResourceLimits.cpp /FoExpandedResourceLimits\ExpandedResourceLimits.obj /Fe:ExpandedResourceLimits\ExpandedResourceLimits.dll /link /DEF:Plugin.def
+if errorlevel 1 exit /b %errorlevel%
 cl /nologo /O2 /EHsc /W4 /WX /LD CombinedCaptureResources\CombinedCaptureResources.cpp /FoCombinedCaptureResources\CombinedCaptureResources.obj /Fe:CombinedCaptureResources\CombinedCaptureResources.dll /link /DEF:Plugin.def
 if errorlevel 1 exit /b %errorlevel%
 cl /nologo /O2 /EHsc /W4 /WX /LD ClaimEliminatedForceBases\ClaimEliminatedForceBases.cpp /FoClaimEliminatedForceBases\ClaimEliminatedForceBases.obj /Fe:ClaimEliminatedForceBases\ClaimEliminatedForceBases.dll /link /DEF:Plugin.def
@@ -29,6 +33,8 @@ del /q KeepBuildings\KeepBuildings.obj KeepBuildings\KeepBuildings.exp KeepBuild
 del /q InstantDomesticConstruction\InstantDomesticConstruction.obj InstantDomesticConstruction\InstantDomesticConstruction.exp InstantDomesticConstruction\InstantDomesticConstruction.lib 2>nul
 del /q LuBuArsenal\LuBuArsenal.obj LuBuArsenal\LuBuArsenal.exp LuBuArsenal\LuBuArsenal.lib 2>nul
 del /q RecruitWithoutPenalties\RecruitWithoutPenalties.obj RecruitWithoutPenalties\RecruitWithoutPenalties.exp RecruitWithoutPenalties\RecruitWithoutPenalties.lib 2>nul
+del /q OneAPRewards\OneAPRewards.obj OneAPRewards\OneAPRewards.exp OneAPRewards\OneAPRewards.lib 2>nul
+del /q ExpandedResourceLimits\ExpandedResourceLimits.obj ExpandedResourceLimits\ExpandedResourceLimits.exp ExpandedResourceLimits\ExpandedResourceLimits.lib 2>nul
 del /q CombinedCaptureResources\CombinedCaptureResources.obj CombinedCaptureResources\CombinedCaptureResources.exp CombinedCaptureResources\CombinedCaptureResources.lib 2>nul
 del /q ClaimEliminatedForceBases\ClaimEliminatedForceBases.obj ClaimEliminatedForceBases\ClaimEliminatedForceBases.exp ClaimEliminatedForceBases\ClaimEliminatedForceBases.lib 2>nul
 del /q FullUnitLoot\FullUnitLoot.obj FullUnitLoot\FullUnitLoot.exp FullUnitLoot\FullUnitLoot.lib 2>nul
